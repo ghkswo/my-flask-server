@@ -25,3 +25,8 @@ if __name__ == '__main__':
     # 클라우드가 지정해주는 포트를 읽어오고, 없으면 5000번 사용
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port)
+    @app.route('/api/queue-count', methods=['POST'])
+def update_queue_count():
+    data = request.get_json()
+    print("받은 인원수:", data)
+    return {"status": "success", "count": data.get("queue_count", 0)}
